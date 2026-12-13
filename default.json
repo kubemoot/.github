@@ -1,0 +1,287 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Kubemoot shared Renovate preset: weekly, grouped, digests pinned, no Renovate automerge (the release-actions workflow merges, so freezes hold). Extend with github>kubemoot/.github.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":dependencyDashboard",
+    "schedule:weekly"
+  ],
+  "timezone": "America/New_York",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "dependencyDashboardTitle": "Dependency Dashboard",
+  "ignoreUnstable": true,
+  "automerge": false,
+  "platformAutomerge": false,
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "prConcurrentLimit": 10,
+  "labels": [
+    "dependencies"
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security",
+      "dependencies"
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "dependencyDashboardApproval": false,
+    "semanticCommitType": "fix",
+    "semanticCommitScope": "deps",
+    "automerge": false,
+    "groupName": null
+  },
+  "packageRules": [
+    {
+      "description": "Label every update by its type; the auto-merge workflow reads these labels",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "addLabels": [
+        "update-patch"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "addLabels": [
+        "update-minor"
+      ]
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "addLabels": [
+        "update-major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchUpdateTypes": [
+        "digest",
+        "pin",
+        "pinDigest",
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
+      ],
+      "addLabels": [
+        "update-other"
+      ]
+    },
+    {
+      "description": "Actions are pinned by commit and bump by workflow-file merge, so they carry the ci type",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "github-actions: minor updates in one pull request per week",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "github-actions minor updates"
+    },
+    {
+      "description": "github-actions: patch updates in one pull request per week",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "github-actions patch updates"
+    },
+    {
+      "description": "docker: minor updates in one pull request per week",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "kubernetes"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "docker minor updates"
+    },
+    {
+      "description": "docker: patch updates in one pull request per week",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "kubernetes"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "docker patch updates"
+    },
+    {
+      "description": "go modules: minor updates in one pull request per week",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "go modules minor updates"
+    },
+    {
+      "description": "go modules: patch updates in one pull request per week",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "go modules patch updates"
+    },
+    {
+      "description": "npm: minor updates in one pull request per week",
+      "matchManagers": [
+        "npm",
+        "nvm"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "npm minor updates"
+    },
+    {
+      "description": "npm: patch updates in one pull request per week",
+      "matchManagers": [
+        "npm",
+        "nvm"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "npm patch updates"
+    },
+    {
+      "description": "pip: minor updates in one pull request per week",
+      "matchManagers": [
+        "pip_requirements",
+        "pip_setup",
+        "pep621",
+        "pip-compile"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "pip minor updates"
+    },
+    {
+      "description": "pip: patch updates in one pull request per week",
+      "matchManagers": [
+        "pip_requirements",
+        "pip_setup",
+        "pep621",
+        "pip-compile"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "pip patch updates"
+    },
+    {
+      "description": "gradle: minor updates in one pull request per week",
+      "matchManagers": [
+        "gradle",
+        "gradle-wrapper",
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "gradle minor updates"
+    },
+    {
+      "description": "gradle: patch updates in one pull request per week",
+      "matchManagers": [
+        "gradle",
+        "gradle-wrapper",
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "gradle patch updates"
+    },
+    {
+      "description": "helm and OpenTofu: minor updates in one pull request per week",
+      "matchManagers": [
+        "terraform",
+        "terraform-version",
+        "helmv3"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "helm and OpenTofu minor updates"
+    },
+    {
+      "description": "helm and OpenTofu: patch updates in one pull request per week",
+      "matchManagers": [
+        "terraform",
+        "terraform-version",
+        "helmv3"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "helm and OpenTofu patch updates"
+    },
+    {
+      "description": "A pin with a SHA-256 beside it (Dockerfile ARGs, tool-versions) needs its checksum updated in the same pull request; Renovate cannot compute it, so the update waits for approval on the dashboard",
+      "matchFileNames": [
+        "**/Dockerfile*",
+        "**/tool-versions"
+      ],
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Update the matching SHA-256 value beside this version in the same pull request: Renovate cannot compute it."
+      ],
+      "matchDepTypes": [
+        "commented-pin"
+      ]
+    },
+    {
+      "description": "A version pinned through a renovate: comment is a tag or chart version inside a larger value, never a digest-pinned reference; do not append a digest to it",
+      "pinDigests": false,
+      "matchDepTypes": [
+        "commented-pin"
+      ]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Pins Renovate's built-in managers cannot read: a comment '# renovate: datasource=X depName=Y [registryUrl=U] [versioning=V] [extractVersion=R]' (or '//' in Go) on the line above 'NAME=version' or 'name = \"version\"'. The comment names Renovate as the updater of that value.",
+      "managerFilePatterns": [
+        "/(^|/)tool-versions$/",
+        "/(^|/)Dockerfile[^/]*$/",
+        "/\\.tf$/",
+        "/\\.go$/"
+      ],
+      "matchStrings": [
+        "(?:#|//)\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+registryUrl=(?<registryUrl>\\S+))?(?:\\s+versioning=(?<versioning>\\S+))?(?:\\s+extractVersion=(?<extractVersion>\\S+))?[^\\n]*\\n[^\\n=]*=\\s*\"?(?<currentValue>[^\"\\s#]+)\"?"
+      ],
+      "depTypeTemplate": "commented-pin"
+    }
+  ]
+}
