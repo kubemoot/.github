@@ -173,3 +173,18 @@ new version of the brand.
 - CrewForge (`vscode-crewforge/media/`): `icon.png` (Marketplace, full color),
   `kubemoot.svg` (activity bar, one color, tinted by VS Code), and
   `kubemoot-favicon-small.svg` (editor tab icon, the below-24-px form).
+
+## License and trademark
+
+The files in this directory are licensed under the Apache License 2.0 (see the
+[LICENSE](../LICENSE) at the root of this repository). The one exception is the IBM Plex
+font, which is under the SIL Open Font License 1.1, as noted under Type.
+
+Apache-2.0 grants no trademark rights. The Kubemoot name and logo identify the Kubemoot
+project:
+
+- Anyone may use them unchanged to refer to Kubemoot: in articles, talks and
+  documentation, or in a "works with Kubemoot" mention.
+- Nobody may use them to imply endorsement by the project, or to name a fork, product or
+  service, without permission.
+- Never alter the logo. The brand is locked.
