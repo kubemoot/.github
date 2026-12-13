@@ -266,6 +266,13 @@
       "matchDepTypes": [
         "commented-pin"
       ]
+    },
+    {
+      "description": "scorecard-action v2.6.0 cannot be pulled (its ghcr.io index references deleted manifests, ossf/scorecard-action#1752); take the next release",
+      "matchPackageNames": [
+        "ossf/scorecard-action"
+      ],
+      "allowedVersions": "!/^v?2\\.6\\.0$/"
     }
   ],
   "customManagers": [
