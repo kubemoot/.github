@@ -33,7 +33,7 @@ extends the shared preset in `kubemoot/.github` (`default.json`). Dependabot ver
 are off; GitHub's Dependabot security alerts stay on.
 
 - Renovate runs early on Mondays (US Eastern) and lists everything behind, pending or held
-  in the "Dependency Dashboard" issue of the repository.
+  in the "Renovate Updates" issue of the repository.
 - Patch updates arrive as one grouped pull request per ecosystem, minor updates as another.
   Security fixes open at once, outside the schedule, with the `security` label.
 - A pull request merges on its own only when it is a patch update or a security fix, its
