@@ -12,7 +12,7 @@
   "schedule": [
     "before 6am on monday"
   ],
-  "dependencyDashboardTitle": "Dependency Dashboard",
+  "dependencyDashboardTitle": "Renovate Updates",
   "ignoreUnstable": true,
   "automerge": false,
   "platformAutomerge": false,
@@ -247,7 +247,7 @@
       "groupName": "helm and OpenTofu patch updates"
     },
     {
-      "description": "A pin with a SHA-256 beside it (Dockerfile ARGs, tool-versions) needs its checksum updated in the same pull request; Renovate cannot compute it, so the update waits for approval on the dashboard",
+      "description": "A pin with a SHA-256 beside it (Dockerfile ARGs, tool-versions) needs its checksum updated in the same pull request; Renovate cannot compute it, so the update waits for approval in the Renovate Updates issue",
       "matchFileNames": [
         "**/Dockerfile*",
         "**/tool-versions"
