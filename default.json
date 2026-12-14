@@ -290,5 +290,8 @@
       ],
       "depTypeTemplate": "commented-pin"
     }
+  ],
+  "postUpdateOptions": [
+    "gomodTidy"
   ]
 }
