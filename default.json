@@ -273,6 +273,16 @@
         "ossf/scorecard-action"
       ],
       "allowedVersions": "!/^v?2\\.6\\.0$/"
+    },
+    {
+      "description": "Kubemoot's own images carry 0.0.0 in git; the release stamps their version from the tags, so Renovate never updates them",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/kubemoot/**"
+      ],
+      "enabled": false
     }
   ],
   "customManagers": [
