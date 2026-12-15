@@ -123,7 +123,7 @@ nothing is embedded or licensed. Headings are set in the same face, heavier.
 ## Social preview cards
 
 `social/kubemoot.png` is the image GitHub shows when a repository link is shared, and
-it is the same card for every public repository (`kubemoot`, `crews`, `kmctl`,
+it is the same card for every public repository (`kubemoot`, `crews`, `kmoot`,
 `kubemoot-docs`, `vscode-crewforge`, `release-actions`): one image, one message, wherever
 a Kubemoot link appears. The link preview's own text (the page title and the repository
 description) names the repository. The card is 1280 x 640: the Table navy background,
@@ -147,9 +147,9 @@ preview (the limit is 1 MB; the card is under 100 KB).
 
 Tagline: **Every voice, one answer.**
 
-Prose names: Kubemoot, Homelab Pilot, CrewForge, kmctl. Identifiers: `kubemoot`,
+Prose names: Kubemoot, Homelab Pilot, CrewForge, kubectl kmoot. Identifiers: `kubemoot`,
 `homelab-pilot`, `crewforge` (extension id `kubemoot.crewforge`, repository
-`vscode-crewforge`), `kmctl`. Never "KubeMoot", "Crew Forge", or "production-grade".
+`vscode-crewforge`), `kmoot`. Never "KubeMoot", "Crew Forge", or "production-grade".
 Plain hyphens, never em dashes.
 
 ## Where the mark is used

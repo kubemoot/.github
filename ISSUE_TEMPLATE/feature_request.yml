@@ -5,7 +5,7 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: "A specific repository has the better form: [kubemoot/kubemoot](https://github.com/kubemoot/kubemoot/issues/new/choose), [kubemoot/kmctl](https://github.com/kubemoot/kmctl/issues/new/choose), [kubemoot/vscode-crewforge](https://github.com/kubemoot/vscode-crewforge/issues/new/choose), or [kubemoot/crews](https://github.com/kubemoot/crews/issues/new/choose). Use this form only if none of them fits. Something that worked or should work does not? File a Bug report instead; this form is for something new or different."
+      value: "A specific repository has the better form: [kubemoot/kubemoot](https://github.com/kubemoot/kubemoot/issues/new/choose), [kubemoot/kmoot](https://github.com/kubemoot/kmoot/issues/new/choose), [kubemoot/vscode-crewforge](https://github.com/kubemoot/vscode-crewforge/issues/new/choose), or [kubemoot/crews](https://github.com/kubemoot/crews/issues/new/choose). Use this form only if none of them fits. Something that worked or should work does not? File a Bug report instead; this form is for something new or different."
   - type: checkboxes
     id: searched
     attributes:
