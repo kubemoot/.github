@@ -35,7 +35,7 @@ for what each step does.
   CRDs, the agent runtime, and the dashboard.
 - **[crews](https://github.com/kubemoot/crews)**, a collection of crew definitions,
   from the minimal quickstart crew to fuller reference examples.
-- **[kmctl](https://github.com/kubemoot/kmctl)**, the terminal CLI for working with
+- **[kmoot](https://github.com/kubemoot/kmoot)**, the terminal CLI for working with
   crews and conversations, `kubectl`-style.
 - **[kubemoot-docs](https://github.com/kubemoot/kubemoot-docs)**, the documentation
   site: a Hugo and Docsy shell that aggregates each component's own docs.

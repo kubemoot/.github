@@ -86,9 +86,9 @@ class TitleBlockTest(unittest.TestCase):
 
     def test_other_cards_set_the_title_below_the_parent_lockup(self):
         face = FakeFace()
-        parts, baseline = social_card.title_block("kmctl", "<g/>", self.BOX, face)
+        parts, baseline = social_card.title_block("kmoot", "<g/>", self.BOX, face)
         self.assertEqual(len(parts), 2)
-        self.assertEqual(face.set, [("kmctl", social_card.TITLE_SIZE, social_card.LEFT,
+        self.assertEqual(face.set, [("kmoot", social_card.TITLE_SIZE, social_card.LEFT,
                                      social_card.TITLE_BASELINE, social_card.WHITE)])
         self.assertGreater(baseline, social_card.TITLE_BASELINE)
 

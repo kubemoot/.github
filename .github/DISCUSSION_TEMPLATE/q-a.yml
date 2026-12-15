@@ -12,7 +12,7 @@ body:
       label: Which component
       options:
         - Kubemoot (operator, runtime, dashboard, quickstart)
-        - kmctl
+        - kmoot
         - CrewForge (VS Code extension)
         - Crews
         - Docs or website
@@ -37,8 +37,8 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: "Whichever apply: Kubemoot, kmctl, CrewForge, Kubernetes."
-      placeholder: "For example the outputs of `helm list -A`, `kmctl version`, and `kubectl version`"
+      description: "Whichever apply: Kubemoot, kmoot, CrewForge, Kubernetes."
+      placeholder: "For example the outputs of `helm list -A`, `kubectl kmoot version`, and `kubectl version`"
     validations:
       required: false
   - type: input
