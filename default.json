@@ -285,6 +285,22 @@
         "ghcr.io/kubemoot/**"
       ],
       "enabled": false
+    },
+    {
+      "description": "helm stays at v3.14.0 where a workflow pins that version: the Harbor push uses --insecure-skip-tls-verify and newer helm refuses Harbor's http token realm. Test jobs on the same pin stay with it. Do not approve the update until the push works with a newer helm",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepNames": [
+        "helm"
+      ],
+      "matchCurrentValue": "v3.14.0",
+      "groupName": "helm held for the Harbor push",
+      "commitMessageSuffix": "(held: the Harbor push needs helm 3.14.0)",
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Held: the Harbor push needs helm 3.14.0 (newer helm refuses Harbor's http token realm). Merge only after the push is proven with the new version."
+      ]
     }
   ],
   "customManagers": [
